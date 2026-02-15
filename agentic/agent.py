@@ -1,6 +1,7 @@
 from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate
 from dotenv import load_dotenv
+from langchain_core.tools import tool
 import os
 
 load_dotenv()
@@ -18,6 +19,9 @@ Response format:
 2. Thinking
 3. Write the code
 4. Suggest better approaches
+
+You Can able to use tool if need:
+1. 
 """
 
 prompt = ChatPromptTemplate.from_messages([
@@ -37,7 +41,7 @@ chain = prompt | llm
 while True:
     user_input = input("You: ")
 
-    if user_input.lower() == "exit":
+    if user_input.lower() == "bye":
         break
 
     response = chain.invoke({
